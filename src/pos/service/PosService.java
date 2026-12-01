@@ -1,13 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package pos.service;
 
-/**
- *
- * @author Tania
- */
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -16,6 +8,9 @@ import pos.model.Produk;
 import pos.util.FormatterUtil;
 
 public class PosService {
+    private static final int NOMINAL_PER_POINT = 1000;
+    private static final String GARIS_STRUK = "================================\n";
+
     private final List<Produk> daftarProduk = new ArrayList<>();
     private final List<ItemKeranjang> keranjang = new ArrayList<>();
 
@@ -69,7 +64,7 @@ public class PosService {
     }
 
     public int hitungPoints() {
-        return (int) (hitungTotal() / 1000);
+        return (int) (hitungTotal() / NOMINAL_PER_POINT);
     }
 
     public String prosesCheckout() {
@@ -83,12 +78,12 @@ public class PosService {
         StringBuilder struk = new StringBuilder();
         struk.append("===== STRUK PENJUALAN =====\n");
         struk.append("Toko: Warung Jajan\n");
-        struk.append("================================\n");
-        struk.append(String.format("%-4s %-14s %3s %10s\n", "ID", "Nama", "Qty", "Subtotal"));
+        struk.append(GARIS_STRUK);
+        struk.append(String.format("%-4s %-14s %3s %10s%n", "ID", "Nama", "Qty", "Subtotal"));
 
         for (ItemKeranjang item : keranjang) {
             struk.append(String.format(
-                "%-4s %-14s %3d %10s\n",
+                "%-4s %-14s %3d %10s%n",
                 item.getProduk().getId(),
                 item.getProduk().getNama(),
                 item.getQty(),
@@ -96,10 +91,10 @@ public class PosService {
             ));
         }
 
-        struk.append("================================\n");
-        struk.append(String.format("%-12s %s\n", "TOTAL:", FormatterUtil.formatRupiah(total)));
+        struk.append(GARIS_STRUK);
+        struk.append(String.format("%-12s %s%n", "TOTAL:", FormatterUtil.formatRupiah(total)));
         struk.append("POINTS DIDAPAT: ").append(points).append(" (1 point per Rp 1000)\n");
-        struk.append("================================\n");
+        struk.append(GARIS_STRUK);
         struk.append("Terima kasih! Silakan kunjungi kembali.\n");
 
         keranjang.clear();

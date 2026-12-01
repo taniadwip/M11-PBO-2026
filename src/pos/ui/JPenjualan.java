@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package pos.ui;
+
 import java.awt.print.PrinterException;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -10,19 +11,19 @@ import pos.model.ItemKeranjang;
 import pos.model.Produk;
 import pos.service.PosService;
 import pos.util.FormatterUtil;
-/**
- *
- * @author Tania
- */
-public class JPenjualan extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JPenjualan.class.getName());
 
-    private final PosService posService = new PosService();
+public class JPenjualan extends javax.swing.JFrame {
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JPenjualan.class.getName());
+    private static final String KOLOM_NAMA_PRODUK = "Nama Produk";
+    private static final String KOLOM_HARGA = "Harga";
+    private static final String FONT_UTAMA = "Segoe UI";
+
+    private final transient PosService posService = new PosService();
     private DefaultTableModel modelProduk;
     private DefaultTableModel modelKeranjang;
-    private Produk produkTerpilih;
-    
+    private transient Produk produkTerpilih;
+
     public JPenjualan() {
         initComponents();
         setLocationRelativeTo(null);
@@ -32,7 +33,7 @@ public class JPenjualan extends javax.swing.JFrame {
     }
 
     private void inisialisasiTabel() {
-        modelProduk = new DefaultTableModel(new Object[]{"ID", "Nama Produk", "Harga (Rp)"}, 0) {
+        modelProduk = new DefaultTableModel(new Object[]{"ID", KOLOM_NAMA_PRODUK, "Harga (Rp)"}, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -40,7 +41,7 @@ public class JPenjualan extends javax.swing.JFrame {
         };
         tblProduk.setModel(modelProduk);
 
-        modelKeranjang = new DefaultTableModel(new Object[]{"ID", "Nama Produk", "Qty", "Harga", "Subtotal"}, 0) {
+        modelKeranjang = new DefaultTableModel(new Object[]{"ID", KOLOM_NAMA_PRODUK, "Qty", KOLOM_HARGA, "Subtotal"}, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -63,7 +64,7 @@ public class JPenjualan extends javax.swing.JFrame {
             }
         });
     }
-    
+
     private void muatDataProduk() {
         modelProduk.setRowCount(0);
         for (Produk p : posService.getDaftarProduk()) {
@@ -85,8 +86,8 @@ public class JPenjualan extends javax.swing.JFrame {
         lblTotal.setText("Total: " + FormatterUtil.formatRupiah(posService.hitungTotal()));
         lblPoints.setText("Points: " + posService.hitungPoints());
     }
-    
-    public static void main(String args[]) {
+
+    public static void main(String[] args) {
         try {
             javax.swing.UIManager.setLookAndFeel(
                 javax.swing.UIManager.getSystemLookAndFeelClassName()
@@ -97,30 +98,29 @@ public class JPenjualan extends javax.swing.JFrame {
 
         java.awt.EventQueue.invokeLater(() -> new JPenjualan().setVisible(true));
     }
-    @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
-    private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
+    @SuppressWarnings("unchecked")
+    private void initComponents() {
+        javax.swing.JPanel jPanel1 = new javax.swing.JPanel();
+        javax.swing.JScrollPane jScrollPane1 = new javax.swing.JScrollPane();
         tblProduk = new javax.swing.JTable();
         lblDipilih = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        javax.swing.JLabel jLabel2 = new javax.swing.JLabel();
         txtQty = new javax.swing.JTextField();
-        btnAddToCart = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        javax.swing.JButton btnAddToCart = new javax.swing.JButton();
+        javax.swing.JPanel jPanel2 = new javax.swing.JPanel();
+        javax.swing.JScrollPane jScrollPane2 = new javax.swing.JScrollPane();
         tblKeranjang = new javax.swing.JTable();
         lblTotal = new javax.swing.JLabel();
         lblPoints = new javax.swing.JLabel();
-        btnCheckout = new javax.swing.JButton();
-        btnCetak = new javax.swing.JButton();
-        jScrollPane3 = new javax.swing.JScrollPane();
+        javax.swing.JButton btnCheckout = new javax.swing.JButton();
+        javax.swing.JButton btnCetak = new javax.swing.JButton();
+        javax.swing.JScrollPane jScrollPane3 = new javax.swing.JScrollPane();
         txtStruk = new javax.swing.JTextArea();
-        jMenuBar1 = new javax.swing.JMenuBar();
-        jMenu1 = new javax.swing.JMenu();
-        menuExit = new javax.swing.JMenuItem();
-        jMenu2 = new javax.swing.JMenu();
+        javax.swing.JMenuBar jMenuBar1 = new javax.swing.JMenuBar();
+        javax.swing.JMenu jMenu1 = new javax.swing.JMenu();
+        javax.swing.JMenuItem menuExit = new javax.swing.JMenuItem();
+        javax.swing.JMenu jMenu2 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("POIN Off-Sales - Java Swing");
@@ -136,15 +136,15 @@ public class JPenjualan extends javax.swing.JFrame {
                 {null, null, null}
             },
             new String [] {
-                "ID", "Nama Produk", "Harga"
+                "ID", KOLOM_NAMA_PRODUK, KOLOM_HARGA
             }
         ));
         jScrollPane1.setViewportView(tblProduk);
 
-        lblDipilih.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblDipilih.setFont(new java.awt.Font(FONT_UTAMA, 1, 12));
         lblDipilih.setText("Dipilih");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel2.setFont(new java.awt.Font(FONT_UTAMA, 1, 12));
         jLabel2.setText("Qty");
 
         btnAddToCart.setText("Add to Cart");
@@ -187,12 +187,12 @@ public class JPenjualan extends javax.swing.JFrame {
                 {null, null, null, null, null}
             },
             new String [] {
-                "ID", "Nama Produk", "Qty", "Harga", "Subtotal"
+                "ID", KOLOM_NAMA_PRODUK, "Qty", KOLOM_HARGA, "Subtotal"
             }
         ));
         jScrollPane2.setViewportView(tblKeranjang);
 
-        lblTotal.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTotal.setFont(new java.awt.Font(FONT_UTAMA, 1, 14));
         lblTotal.setText("TOTAL : Rp0,00");
 
         lblPoints.setText("Points : 0");
@@ -277,13 +277,13 @@ public class JPenjualan extends javax.swing.JFrame {
         );
 
         pack();
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
-    private void menuExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuExitActionPerformed
-        System.exit(0);
-    }//GEN-LAST:event_menuExitActionPerformed
+    private void menuExitActionPerformed(java.awt.event.ActionEvent evt) {
+        dispose();
+    }
 
-    private void btnCheckoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCheckoutActionPerformed
+    private void btnCheckoutActionPerformed(java.awt.event.ActionEvent evt) {
         try {
             String hasilStruk = posService.prosesCheckout();
             txtStruk.setText(hasilStruk);
@@ -291,9 +291,9 @@ public class JPenjualan extends javax.swing.JFrame {
         } catch (IllegalStateException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Keranjang Kosong", JOptionPane.INFORMATION_MESSAGE);
         }
-    }//GEN-LAST:event_btnCheckoutActionPerformed
+    }
 
-    private void btnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakActionPerformed
+    private void btnCetakActionPerformed(java.awt.event.ActionEvent evt) {
         if (txtStruk.getText().isBlank()) {
             JOptionPane.showMessageDialog(this, "Belum ada struk untuk dicetak. Silakan Checkout terlebih dahulu.", "Info", JOptionPane.INFORMATION_MESSAGE);
             return;
@@ -303,9 +303,9 @@ public class JPenjualan extends javax.swing.JFrame {
         } catch (PrinterException ex) {
             JOptionPane.showMessageDialog(this, "Gagal mencetak struk: " + ex.getMessage(), "Error Print", JOptionPane.ERROR_MESSAGE);
         }
-    }//GEN-LAST:event_btnCetakActionPerformed
+    }
 
-    private void btnAddToCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCartActionPerformed
+    private void btnAddToCartActionPerformed(java.awt.event.ActionEvent evt) {
         try {
             int qty = Integer.parseInt(txtQty.getText().trim());
             posService.tambahKeKeranjang(produkTerpilih, qty);
@@ -316,30 +316,13 @@ public class JPenjualan extends javax.swing.JFrame {
         } catch (IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Peringatan", JOptionPane.WARNING_MESSAGE);
         }
-    }//GEN-LAST:event_btnAddToCartActionPerformed
+    }
 
-    
-
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAddToCart;
-    private javax.swing.JButton btnCetak;
-    private javax.swing.JButton btnCheckout;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu2;
-    private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JLabel lblDipilih;
     private javax.swing.JLabel lblPoints;
     private javax.swing.JLabel lblTotal;
-    private javax.swing.JMenuItem menuExit;
     private javax.swing.JTable tblKeranjang;
     private javax.swing.JTable tblProduk;
     private javax.swing.JTextField txtQty;
     private javax.swing.JTextArea txtStruk;
-    // End of variables declaration//GEN-END:variables
 }

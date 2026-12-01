@@ -4,10 +4,6 @@
  */
 package pos.util;
 
-/**
- *
- * @author Tania
- */
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
@@ -20,6 +16,10 @@ public class FormatterUtil {
         symbols.setGroupingSeparator('.');
         symbols.setDecimalSeparator(',');
         RUPIAH_FORMAT = new DecimalFormat("'Rp'#,##0.00", symbols);
+    }
+
+    private FormatterUtil() {
+        throw new IllegalStateException("Utility class");
     }
 
     public static String formatRupiah(double nominal) {
